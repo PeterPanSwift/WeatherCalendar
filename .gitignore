@@ -1,0 +1,10 @@
+.DS_Store
+xcuserdata/
+*.xcuserstate
+DerivedData/
+.build/
+build/
+__pycache__/
+*.zip
+# Generated locally by Shortcuts/RefreshColors.swift
+/WeatherCalendar/CalendarColors.json

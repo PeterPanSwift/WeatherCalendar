@@ -1,0 +1,108 @@
+<h1 align="center">🦊 WeatherCalendar · 晴日手帳</h1>
+
+<p align="center">
+  <a href="#english"><strong>English</strong></a> ·
+  <a href="#traditional-chinese"><strong>繁體中文</strong></a>
+</p>
+
+<p align="center">
+  <img alt="iOS 17+" src="https://img.shields.io/badge/iOS-17%2B-192F46?logo=apple&logoColor=white">
+  <img alt="SwiftUI" src="https://img.shields.io/badge/SwiftUI-FF6946?logo=swift&logoColor=white">
+  <img alt="SwiftData" src="https://img.shields.io/badge/SwiftData-1969B8">
+  <img alt="App Intents" src="https://img.shields.io/badge/App%20Intents-7259BB">
+  <img alt="Shortcuts" src="https://img.shields.io/badge/Shortcuts-008776">
+</p>
+
+<p align="center">Seven days of weather and plans, illustrated by an Arctic fox.</p>
+
+<p align="center">
+  <a href="Docs/WeatherCalendar.png"><img src="Docs/WeatherCalendar.png" width="340" alt="WeatherCalendar on iPhone showing drizzle, an Arctic fox in a yellow raincoat and six color-coded events"></a>
+</p>
+
+<p align="center">
+  <a href="Docs/WeatherMotion.mp4">▶️ Watch the demo</a> ·
+  <a href="Docs/NextDays.png">📅 More days</a> ·
+  <a href="Shortcuts/更新晴日手帳.shortcut">⬇️ Get the shortcut</a>
+</p>
+
+<a name="english"></a>
+
+## English
+
+[繁體中文 ↓](#traditional-chinese)
+
+**WeatherCalendar** puts the forecast next to your plans for today and the following six days. Each day has a full-width Arctic fox illustration. The app and shortcut use Traditional Chinese, so the setup steps include the exact names to look for.
+
+### 🌤️ Explore the week
+
+- See the current temperature today and the high, low and chance of rain for each day.
+- Tap an agenda heading to collapse its events. Overnight events appear on each day they overlap.
+- Tap the fox for floating hearts. Rain, snow and glints move with the weather and respect Reduce Motion.
+- Read the last successful update offline. If an import fails, the previous week stays on screen.
+
+### 🚀 Run on iPhone
+
+1. Open [WeatherCalendar.xcodeproj](WeatherCalendar.xcodeproj) in Xcode 27.3. Select your signing team and a unique bundle ID, then run on an iPhone with iOS 17 or later. Tap **先看七天範例** for a preview.
+2. Download [更新晴日手帳.shortcut](Shortcuts/更新晴日手帳.shortcut) using **Download raw file**. Open it on the iPhone, add it to Shortcuts and keep its name.
+3. Run it once and grant the requested location, weather, calendar and data-sharing permissions. If the last action is missing after signing with your team, add **晴日手帳 → 匯入七天天氣與行程** and pass the preceding **Text** result as JSON. [See the action](Docs/Shortcut.png).
+4. Return to the app and check **最後更新**. The gear menu shows import counts and calendar colors.
+
+### ⚡ Refresh on open
+
+In Shortcuts, create a personal automation for **App → 晴日手帳 → Is Opened**. Choose **Run Immediately** if available. If you see **Enabled** and **Notify** instead, leave **Enabled** on. Add **Run Shortcut → 更新晴日手帳**, then save. Switch to another app and back to test it. Avoid adding an Open App action, which can trigger the automation again.
+
+### 🛠️ How it works
+
+Shortcuts reads Weather and Calendar and sends a seven-day JSON snapshot to [ImportWeekIntent](WeatherCalendar/ImportWeekIntent.swift). The app validates dates and counts, removes duplicate events and saves a single SwiftData snapshot. SwiftUI observes it with `@Query`. The app uses no WeatherKit, EventKit or custom backend.
+
+Calendar colors are matched by name. You can adjust them in the app or run `swift Shortcuts/RefreshColors.swift` on your Mac before building to import a local palette. Personal palettes are excluded from Git.
+
+Run `Tests/run.sh` on macOS. To regenerate the signed shortcut for your app, use [the builder](Shortcuts/build.py).
+
+```sh
+python3 Shortcuts/build.py --bundle YOUR_BUNDLE_ID --team YOUR_TEAM_ID
+```
+
+[Artwork notes](Docs/Illustrations.md) · [Calendar diagnostic shortcut](Shortcuts/檢查手帳行事曆.shortcut) · [Back to English ↑](#english)
+
+---
+
+<a name="traditional-chinese"></a>
+
+## 繁體中文
+
+[English ↑](#english)
+
+**晴日手帳**把今天和接下來六天的天氣、行程放在一起。每天都有一張北極狐大圖，往下滑就能看完一週。
+
+### 🌤️ 看看這一週
+
+- 今天顯示即時溫度，每天都能查看最高溫、最低溫和降雨機率。
+- 點行程標題可收合清單，跨日行程會分別列在涵蓋的日期。
+- 點北極狐會飄出愛心。雨絲、雪花和微光會隨天氣變化，也支援「減少動態效果」。
+- 開啟時先顯示本機資料。即使離線或更新失敗，仍能查看上次成功匯入的內容。
+
+### 🚀 安裝到 iPhone
+
+1. 用 Xcode 27.3 開啟 [WeatherCalendar.xcodeproj](WeatherCalendar.xcodeproj)，選取自己的 Team，設定專屬 Bundle ID，選擇 iOS 17 以上的 iPhone，按 **⌘R**。首次開啟可點「先看七天範例」。
+2. 點開 [更新晴日手帳.shortcut](Shortcuts/更新晴日手帳.shortcut)，選 **Download raw file**。在 iPhone 開啟檔案並加入捷徑，保留原名。
+3. 手動執行一次，依提示允許使用定位、天氣、行事曆及分享資料。若更換簽署設定後找不到最後的動作，請重新加入「晴日手帳 → 匯入七天天氣與行程」，把前一個「文字」動作的結果指定為 JSON。[查看動作截圖](Docs/Shortcut.png)。
+4. 回到手帳確認「最後更新」時間。點齒輪可核對匯入筆數、調整行事曆顏色。
+
+### ⚡ 開啟或切回 App 時自動更新
+
+在「捷徑」新增個人自動化，選「App → 晴日手帳 → 已打開」。有「立即執行」時選取它。若只看到「已啟用」和「通知」，保持「已啟用」開啟即可。加入「執行捷徑 → 更新晴日手帳」並儲存。切換到其他 App 再切回手帳確認更新。請避免加入「打開 App」，以免重複觸發。
+
+### 🛠️ 資料與開發
+
+內建捷徑讀取天氣和行事曆，把七天 JSON 傳給 [ImportWeekIntent](WeatherCalendar/ImportWeekIntent.swift)。App 驗證日期與筆數、移除重複行程，再以 SwiftData 儲存整週資料。SwiftUI 透過 `@Query` 更新畫面。App 無須 WeatherKit、EventKit 或自建伺服器。
+
+配色依行事曆名稱比對。可在手帳中手動選色，或在 Mac 執行 `swift Shortcuts/RefreshColors.swift` 後重新編譯，匯入 Mac 行事曆配色。個人配色檔已排除於 Git 之外。
+
+在 macOS 執行 `Tests/run.sh` 可跑本機測試。如需依自己的簽署設定重建捷徑，請執行以下指令。
+
+```sh
+python3 Shortcuts/build.py --bundle YOUR_BUNDLE_ID --team YOUR_TEAM_ID
+```
+
+[完整設定與疑難排解](Docs/Guide.zh-Hant.md) · [插圖製作紀錄](Docs/Illustrations.md) · [檢查手帳行事曆](Shortcuts/檢查手帳行事曆.shortcut) · [English ↑](#english)
