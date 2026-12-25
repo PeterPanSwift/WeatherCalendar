@@ -16,13 +16,19 @@
 <p align="center">Seven days of weather and plans, illustrated by an Arctic fox.</p>
 
 <p align="center">
+  <strong>iCloud Shortcuts</strong><br>
+  <a href="https://www.icloud.com/shortcuts/2a928e4f07f140848810979d65066fab">① 更新晴日手帳</a> ·
+  <a href="https://www.icloud.com/shortcuts/f1b685ae03724762853958d88cacdaec">② 開啟晴日手帳自動更新</a>
+</p>
+
+<p align="center">
   <a href="Docs/WeatherCalendar.png"><img src="Docs/WeatherCalendar.png" width="340" alt="WeatherCalendar on iPhone showing drizzle, an Arctic fox in a yellow raincoat and six color-coded events"></a>
 </p>
 
 <p align="center">
   <a href="Docs/WeatherMotion.mp4">▶️ Watch the demo</a> ·
   <a href="Docs/NextDays.png">📅 More days</a> ·
-  <a href="Shortcuts/更新晴日手帳.shortcut">⬇️ Get the shortcut</a>
+  <a href="Shortcuts/更新晴日手帳.shortcut">⬇️ Download .shortcut</a>
 </p>
 
 <a name="english"></a>
@@ -43,13 +49,15 @@
 ### 🚀 Run on iPhone
 
 1. Open [WeatherCalendar.xcodeproj](WeatherCalendar.xcodeproj) in Xcode 27.3. Select your signing team and a unique bundle ID, then run on an iPhone with iOS 17 or later. Tap **先看七天範例** for a preview.
-2. Download [更新晴日手帳.shortcut](Shortcuts/更新晴日手帳.shortcut) using **Download raw file**. Open it on the iPhone, add it to Shortcuts and keep its name.
+2. On your iPhone, open [更新晴日手帳](https://www.icloud.com/shortcuts/2a928e4f07f140848810979d65066fab) in iCloud and tap **Add Shortcut**. Keep the original name. You can also [download the .shortcut file](Shortcuts/更新晴日手帳.shortcut) from GitHub.
 3. Run it once and grant the requested location, weather, calendar and data-sharing permissions. If the last action is missing after signing with your team, add **晴日手帳 → 匯入七天天氣與行程** and pass the preceding **Text** result as JSON. [See the action](Docs/Shortcut.png).
 4. Return to the app and check **最後更新**. The gear menu shows import counts and calendar colors.
 
 ### ⚡ Refresh on open
 
-In Shortcuts, create a personal automation for **App → 晴日手帳 → Is Opened**. Choose **Run Immediately** if available. If you see **Enabled** and **Notify** instead, leave **Enabled** on. Add **Run Shortcut → 更新晴日手帳**, then save. Switch to another app and back to test it. Avoid adding an Open App action, which can trigger the automation again.
+After running the first shortcut, add [開啟晴日手帳自動更新](https://www.icloud.com/shortcuts/f1b685ae03724762853958d88cacdaec). Check that opening **晴日手帳** runs **更新晴日手帳**.
+
+If the trigger is missing, set it up manually. In Shortcuts, create a personal automation for **App → 晴日手帳 → Is Opened**. Choose **Run Immediately** if available. If you see **Enabled** and **Notify** instead, leave **Enabled** on. Add **Run Shortcut → 更新晴日手帳**, then save. Switch to another app and back to test it. Avoid adding an Open App action, which can trigger the automation again.
 
 ### 🏗️ System architecture
 
@@ -126,13 +134,15 @@ python3 Shortcuts/build.py --bundle YOUR_BUNDLE_ID --team YOUR_TEAM_ID
 ### 🚀 安裝到 iPhone
 
 1. 用 Xcode 27.3 開啟 [WeatherCalendar.xcodeproj](WeatherCalendar.xcodeproj)，選取自己的 Team，設定專屬 Bundle ID，選擇 iOS 17 以上的 iPhone，按 **⌘R**。首次開啟可點「先看七天範例」。
-2. 點開 [更新晴日手帳.shortcut](Shortcuts/更新晴日手帳.shortcut)，選 **Download raw file**。在 iPhone 開啟檔案並加入捷徑，保留原名。
+2. 在 iPhone 點開 iCloud 連結 [更新晴日手帳](https://www.icloud.com/shortcuts/2a928e4f07f140848810979d65066fab)，選「加入捷徑」並保留原名。也可從 GitHub [下載 .shortcut 檔案](Shortcuts/更新晴日手帳.shortcut)。
 3. 手動執行一次，依提示允許使用定位、天氣、行事曆及分享資料。若更換簽署設定後找不到最後的動作，請重新加入「晴日手帳 → 匯入七天天氣與行程」，把前一個「文字」動作的結果指定為 JSON。[查看動作截圖](Docs/Shortcut.png)。
 4. 回到手帳確認「最後更新」時間。點齒輪可核對匯入筆數、調整行事曆顏色。
 
 ### ⚡ 開啟或切回 App 時自動更新
 
-在「捷徑」新增個人自動化，選「App → 晴日手帳 → 已打開」。有「立即執行」時選取它。若只看到「已啟用」和「通知」，保持「已啟用」開啟即可。加入「執行捷徑 → 更新晴日手帳」並儲存。切換到其他 App 再切回手帳確認更新。請避免加入「打開 App」，以免重複觸發。
+先手動執行一次「更新晴日手帳」，再加入 [開啟晴日手帳自動更新](https://www.icloud.com/shortcuts/f1b685ae03724762853958d88cacdaec)。確認打開「晴日手帳」時會執行「更新晴日手帳」。
+
+若沒有看到觸發條件，請手動設定。在「捷徑」新增個人自動化，選「App → 晴日手帳 → 已打開」。有「立即執行」時選取它。若只看到「已啟用」和「通知」，保持「已啟用」開啟即可。加入「執行捷徑 → 更新晴日手帳」並儲存。切換到其他 App 再切回手帳確認更新。請避免加入「打開 App」，以免重複觸發。
 
 ### 🏗️ 系統架構圖
 
